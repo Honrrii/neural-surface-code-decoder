@@ -1,0 +1,17 @@
+{
+  "onnx_python_ns": {
+    "p50": 5887,
+    "p95": 9064,
+    "p99": 49906
+  },
+  "pymatching_python_ns": {
+    "p50": 4835,
+    "p95": 10685,
+    "p99": 38909
+  },
+  "shots": 10000,
+  "warmup_per_decoder": 256,
+  "python": "3.12.14",
+  "ort": "1.22.0",
+  "pymatching": "2.4.0"
+}

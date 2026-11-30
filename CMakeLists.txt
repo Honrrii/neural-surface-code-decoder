@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+project(qec_decoder LANGUAGES CXX)
+set(ORT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/vendor/ort" CACHE PATH "ONNX Runtime SDK")
+find_path(ORT_HEADERS onnxruntime_cxx_api.h PATHS "${ORT_ROOT}/include" NO_DEFAULT_PATH REQUIRED)
+find_library(ORT_LIB onnxruntime PATHS "${ORT_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
+add_executable(qec_decode cpp/decode.cpp)
+target_compile_features(qec_decode PRIVATE cxx_std_20)
+target_include_directories(qec_decode SYSTEM PRIVATE "${ORT_HEADERS}")
+target_link_libraries(qec_decode PRIVATE "${ORT_LIB}")
+if(WIN32)
+  add_custom_command(TARGET qec_decode POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${ORT_ROOT}/lib/onnxruntime.dll" "$<TARGET_FILE_DIR:qec_decode>")
+endif()

@@ -1,0 +1,16 @@
+{
+  "distance": 5,
+  "rounds": 5,
+  "noise": 0.005,
+  "shots": 10000,
+  "eval_seed": 41,
+  "detectors": 120,
+  "mwpm_errors": 168,
+  "mwpm_ler": 0.0168,
+  "always_zero_errors": 2368,
+  "mwpm_batch_shots_per_second": 350434.04761137144,
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "numpy": "2.5.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+}

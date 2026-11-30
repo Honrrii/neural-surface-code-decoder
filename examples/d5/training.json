@@ -1,0 +1,9 @@
+{
+  "steps": 512,
+  "batch": 512,
+  "train_shots": 262144,
+  "seed": 17,
+  "width": 120,
+  "hidden": 32,
+  "torch": "2.10.0+cpu"
+}
