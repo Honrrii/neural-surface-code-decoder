@@ -38,7 +38,7 @@ int main(){
         for (size_t k = 11; k < 16; k++){
           assert(output[k] == -1);  
         }
-
+      }
       //test 3: Extract 3-byte boundary (for 24 detectors) 0, 7 and 8 firing only
     {
       
@@ -53,6 +53,20 @@ int main(){
       //verify trailing buffer beyond byte 2 remains untouched
       for (size_t k = 24; k < 32; k++){
         assert(output[k] == -1);
+      }
+    }
+
+    //test 4: 120-detectors, which takes 15 packed-bytes. Expecting only detector 119 to be 1
+    {
+
+      uint8_t bytes[15] = {};
+      bytes[14] = 0x80;
+      std::vector<int8_t> output(120, -1);
+      unpack_shot(bytes, 120, output);
+
+      for (size_t k = 0; k < 120; k++){
+        const int expected = (k == 119) ? 1 : 0;
+        assert(output[k] == expected);
       }
     }
     return 0;
